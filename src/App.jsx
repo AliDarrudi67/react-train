@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, Route, Routes } from "react-router";
 import "./App.css";
 import AuthForm from "./pages/auth-form/AuthForm";
 import Search from "./pages/search/Search";
@@ -14,66 +15,38 @@ function App() {
         <li
           className={`border px-3 py-1 rounded cursor-pointer ${project == "form" ? "bg-blue-100" : ""}`}
         >
-          <a
-            onClick={() => {
-              setProject("form");
-            }}
-          >
-            پروژه فرم
-          </a>
+          <Link to="/form">پروژه فرم</Link>
         </li>
         <li
           className={`border px-3 py-1 rounded cursor-pointer ${project == "weather" ? "bg-blue-100" : ""}`}
         >
-          <a
-            onClick={() => {
-              setProject("weather");
-            }}
-          >
-            پروژه اب و هوا
-          </a>
+          <Link to="/weather">پروژه اب و هوا</Link>
         </li>
 
         <li
           className={`border px-3 py-1 rounded cursor-pointer ${project == "todo-list" ? "bg-blue-100" : ""}`}
         >
-          <a
-            onClick={() => {
-              setProject("todo-list");
-            }}
-          >
-            پروژه ToDoList
-          </a>
+          <Link to="/todo-list">پروژه ToDoList</Link>
         </li>
 
         <li
           className={`border px-3 py-1 rounded cursor-pointer ${project == "shop" ? "bg-blue-100" : ""}`}
         >
-          <a
-            onClick={() => {
-              setProject("shop");
-            }}
-          >
-            پروژه فروشگاه
-          </a>
+          <Link to="/shop">پروژه فروشگاه</Link>
         </li>
         <li
           className={`border px-3 py-1 rounded cursor-pointer ${project == "shop" ? "bg-blue-100" : ""}`}
         >
-          <a
-            onClick={() => {
-              setProject("search");
-            }}
-          >
-            پروژه جستجو
-          </a>
+          <Link to="/search">پروژه جستجو</Link>
         </li>
       </ul>
-      {project == "form" && <AuthForm />}
-      {project == "weather" && <Weather />}
-      {project == "todo-list" && <ToDoList />}
-      {project === "shop" && <Shop />}
-      {project === "search" && <Search />}
+      <Routes>
+        <Route path="/form" element={<AuthForm />}></Route>
+        <Route path="/weather" element={<Weather />}></Route>
+        <Route path="/todo-list" element={<ToDoList />}></Route>
+        <Route path="/shop" element={<Shop />}></Route>
+        <Route path="/search" element={<Search />}></Route>
+      </Routes>
     </>
   );
 }
