@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Route, Routes } from "react-router";
 import "./App.css";
+import NotFound from "./components/notFound/notFound";
 import AuthForm from "./pages/auth-form/AuthForm";
 import Search from "./pages/search/Search";
 import Shop from "./pages/shop/Shop";
@@ -46,6 +47,7 @@ function App() {
         <Route path="/todo-list" element={<ToDoList />}></Route>
         <Route path="/shop" element={<Shop />}></Route>
         <Route path="/search" element={<Search />}></Route>
+        <Route path="/*" element={<NotFound />}></Route>
       </Routes>
     </>
   );
