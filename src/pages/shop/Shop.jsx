@@ -1,54 +1,12 @@
 import { useState } from "react";
+import { NavLink } from "react-router";
 import Navbar from "../../components/shop-project/navbar/Navbar";
 import Product from "../../components/shop-project/product/Product";
+import productObject from "../../data/productObject";
 
 export default function Shop() {
-  const [products, setProducts] = useState([
-    {
-      id: 1,
-      title: "کوله پشتی سفری",
-      desc: "جنس ضدآب، مناسب سفرهای چند روزه",
-      color: "#3b82f6",
-      isFav: false,
-    },
-    {
-      id: 2,
-      title: "هدفون بی‌سیم",
-      desc: "حذف نویز فعال، ۳۰ ساعت شارژ",
-      color: "#f59e0b",
-      isFav: false,
-    },
-    {
-      id: 3,
-      title: "ماگ سرامیکی",
-      desc: "طرح مینیمال، ظرفیت ۳۵۰ میلی‌لیتر",
-      color: "#10b981",
-      isFav: false,
-    },
-    {
-      id: 4,
-      title: "دفترچه یادداشت",
-      desc: "جلد چرمی، ۲۰۰ برگ خط‌دار",
-      color: "#ef4444",
-      isFav: false,
-    },
-    {
-      id: 5,
-      title: "ساعت هوشمند",
-      desc: "ردیابی خواب و ضربان قلب",
-      color: "#6366f1",
-      isFav: false,
-    },
-    {
-      id: 6,
-      title: "عینک آفتابی",
-      desc: "لنز پلاریزه با محافظ UV۴۰۰",
-      color: "#0ea5e9",
-      isFav: false,
-    },
-  ]);
+  const [products, setProducts] = useState(productObject);
   const [cart, setCart] = useState([]);
-  // const [favCount, setFavCount] = useState(0);
 
   function addToCart(product) {
     const index = cart.findIndex((item) => item.id === product.id);
@@ -93,16 +51,17 @@ export default function Shop() {
       <main className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {products.map((product) => (
-            <Product
-              key={product.id}
-              product={product}
-              addToCart={() => {
-                addToCart(product);
-              }}
-              addToFav={() => {
-                addToFav(product);
-              }}
-            />
+            <NavLink to={"/shop/details/" + product.id} key={product.id}>
+              <Product
+                product={product}
+                addToCart={() => {
+                  addToCart(product);
+                }}
+                addToFav={() => {
+                  addToFav(product);
+                }}
+              />
+            </NavLink>
           ))}
         </div>
       </main>
